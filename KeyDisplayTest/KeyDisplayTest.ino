@@ -3,16 +3,14 @@
 
 void setup() {
   Serial.begin(115200);
-  initDisplay();
-  Serial.println("System Ready! Press any key...");
+  display.begin(0x3c, true);
+  showText("Ready!");
 }
 
 void loop() {
-  char key = getPressedKey();
-
+  char key = keypad.getKey();
   if (key) {
-    Serial.print("Pressed: ");
     Serial.println(key);
-    showKeyOnDisplay(key);
+    showText(String(key), 4);
   }
 }
